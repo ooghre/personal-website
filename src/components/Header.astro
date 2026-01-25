@@ -1,0 +1,72 @@
+---
+const currentPath = Astro.url.pathname;
+---
+
+<header>
+  <nav>
+    <a href="/" class="logo">Your Name</a>
+    <ul>
+      <li><a href="/" class:list={[currentPath === "/" && "active"]}>Home</a></li>
+      <li><a href="/blog" class:list={[currentPath.startsWith("/blog") && "active"]}>Blog</a></li>
+    </ul>
+  </nav>
+</header>
+
+<style>
+  header {
+    border-bottom: 1px solid var(--color-border);
+    background-color: var(--color-bg);
+  }
+
+  nav {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: var(--spacing-sm);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .logo {
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: var(--color-text);
+  }
+
+  .logo:hover {
+    text-decoration: none;
+  }
+
+  ul {
+    display: flex;
+    list-style: none;
+    gap: var(--spacing-md);
+    margin: 0;
+  }
+
+  li {
+    margin: 0;
+  }
+
+  a {
+    color: var(--color-text-muted);
+    transition: color 0.2s;
+  }
+
+  a:hover,
+  a.active {
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  @media (max-width: 768px) {
+    nav {
+      flex-direction: column;
+      gap: var(--spacing-sm);
+    }
+
+    ul {
+      gap: var(--spacing-sm);
+    }
+  }
+</style>

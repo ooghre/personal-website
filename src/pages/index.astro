@@ -1,17 +1,203 @@
 ---
-
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout title="Your Name - Portfolio" description="Personal portfolio showcasing experience, projects, and accomplishments">
+  <Header />
+  <main>
+    <section class="hero">
+      <h1>Hi, I'm Your Name</h1>
+      <p class="subtitle">Brief introduction about yourself and what you do</p>
+    </section>
+
+    <section class="about">
+      <h2>About</h2>
+      <p>
+        Write a paragraph or two about yourself, your background, interests, and what drives you.
+        Keep it concise and engaging.
+      </p>
+    </section>
+
+    <section class="experience">
+      <h2>Experience</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-header">
+            <h3>Job Title</h3>
+            <span class="timeline-date">2023 - Present</span>
+          </div>
+          <p class="company">Company Name</p>
+          <p>Brief description of your role and key accomplishments.</p>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-header">
+            <h3>Previous Job Title</h3>
+            <span class="timeline-date">2021 - 2023</span>
+          </div>
+          <p class="company">Previous Company</p>
+          <p>Brief description of your role and key accomplishments.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="projects">
+      <h2>Projects</h2>
+      <div class="project-grid">
+        <article class="project-card">
+          <h3>Project Name</h3>
+          <p>Brief description of the project and technologies used.</p>
+          <div class="project-links">
+            <a href="https://github.com/yourusername/project" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://project-demo.com" target="_blank" rel="noopener noreferrer">Live Demo</a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <h3>Another Project</h3>
+          <p>Brief description of the project and technologies used.</p>
+          <div class="project-links">
+            <a href="https://github.com/yourusername/project2" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://project2-demo.com" target="_blank" rel="noopener noreferrer">Live Demo</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="skills">
+      <h2>Skills</h2>
+      <div class="skill-tags">
+        <span class="tag">JavaScript</span>
+        <span class="tag">Python</span>
+        <span class="tag">React</span>
+        <span class="tag">Node.js</span>
+        <span class="tag">HTML/CSS</span>
+        <span class="tag">Git</span>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  section {
+    margin-bottom: var(--spacing-xl);
+  }
+
+  .hero {
+    margin-top: var(--spacing-lg);
+    margin-bottom: var(--spacing-xl);
+  }
+
+  .hero h1 {
+    font-size: 2.5rem;
+    margin-bottom: var(--spacing-xs);
+  }
+
+  .subtitle {
+    font-size: 1.2rem;
+    color: var(--color-text-muted);
+  }
+
+  /* Timeline styles */
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+  }
+
+  .timeline-item {
+    padding: var(--spacing-sm);
+    border-left: 2px solid var(--color-border);
+    padding-left: var(--spacing-md);
+  }
+
+  .timeline-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: var(--spacing-xs);
+    margin-bottom: var(--spacing-xs);
+  }
+
+  .timeline-header h3 {
+    margin: 0;
+  }
+
+  .timeline-date {
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+  }
+
+  .company {
+    color: var(--color-accent);
+    font-weight: 500;
+    margin-bottom: var(--spacing-xs);
+  }
+
+  /* Project grid */
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: var(--spacing-md);
+  }
+
+  .project-card {
+    padding: var(--spacing-md);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    transition: border-color 0.2s;
+  }
+
+  .project-card:hover {
+    border-color: var(--color-accent);
+  }
+
+  .project-card h3 {
+    margin-top: 0;
+  }
+
+  .project-links {
+    display: flex;
+    gap: var(--spacing-sm);
+    margin-top: var(--spacing-sm);
+  }
+
+  /* Skills */
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-xs);
+  }
+
+  .tag {
+    display: inline-block;
+    padding: 0.4rem 0.8rem;
+    background-color: #f5f5f5;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    color: var(--color-text);
+  }
+
+  @media (max-width: 768px) {
+    .hero h1 {
+      font-size: 2rem;
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+    }
+
+    .timeline-header {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .project-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
