@@ -1,33 +1,31 @@
-# Astro Starter Kit: Minimal
+# Personal Website
 
-```sh
-npm create astro@latest -- --template minimal
-```
+A portfolio website with integrated blog system built with Astro.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Philosophy
 
-## 🚀 Project Structure
+- Portfolio-first: Showcase experience, projects, and accomplishments
+- Git-based blog: Blog posts as `.md` files, version controlled
+- Custom CMS: Manage blog posts through UI that creates Git commits
+- Own your content: No external platforms
 
-Inside of your Astro project, you'll see the following folders and files:
+## Project Structure
 
 ```text
 /
-├── public/
+├── public/          # Static assets
 ├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+│   ├── pages/       # Routes (index, blog, admin)
+│   ├── content/     # Blog posts as .md files
+│   ├── components/  # Reusable components
+│   ├── layouts/     # Page layouts
+│   └── styles/      # Global styles
+└── CLAUDE.md        # Development guidelines
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Commands
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
+All commands are run from the root of the project:
 
 | Command                   | Action                                           |
 | :------------------------ | :----------------------------------------------- |
@@ -38,6 +36,13 @@ All commands are run from the root of the project, from a terminal:
 | `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
 | `npm run astro -- --help` | Get help using the Astro CLI                     |
 
-## 👀 Want to learn more?
+## Tech Stack
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- Astro - Static site generator
+- React - For CMS admin UI
+- TypeScript - Type safety
+- Markdown - Blog posts
+
+## Documentation
+
+See `CLAUDE.md` for detailed development guidelines and project conventions.

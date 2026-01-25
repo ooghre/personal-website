@@ -60,6 +60,13 @@ personal-website/
 - Use semantic HTML5 elements
 - Follow mobile-first CSS approach
 
+### Emoji Usage Policy
+- **DO NOT use emojis** in code, documentation, commits, or UI
+- **Only acceptable use**: Status indicators in test results or validation
+  - ✓ (checkmark) for passing tests or successful operations
+  - ✗ (red x) for failing tests or failed operations
+- Keep all text professional and emoji-free
+
 ### Blog Posts
 - Location: `src/content/blog/*.md`
 - Frontmatter required:
