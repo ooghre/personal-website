@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+---
+
+<BaseLayout title="Blog - Toby Oghre" description="Thoughts on software engineering, tech culture, and building products.">
+  <Header />
+  <main>
+    <section class="coming-soon">
+      <h1>Blog Coming Soon</h1>
+      <p class="message">
+        I'm currently building out this space where I'll share thoughts on software engineering, product development, and tech culture. Stay tuned!
+      </p>
+      <p class="cta">
+        In the meantime, check out my <a href="https://techculturetoby.wordpress.com/blog-2/" target="_blank" rel="noopener noreferrer">existing blog</a> for my latest writing.
+      </p>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .coming-soon {
+    margin-top: var(--spacing-xl);
+    margin-bottom: var(--spacing-xl);
+    text-align: center;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .coming-soon h1 {
+    font-size: 3rem;
+    margin-bottom: var(--spacing-md);
+  }
+
+  .message {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    color: var(--color-text);
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .cta {
+    font-size: 1.1rem;
+    color: var(--color-text-muted);
+  }
+
+  .cta a {
+    color: var(--color-accent);
+    font-weight: 500;
+  }
+
+  .cta a:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 768px) {
+    .coming-soon h1 {
+      font-size: 2.5rem;
+    }
+
+    .message {
+      font-size: 1.1rem;
+    }
+  }
+</style>
