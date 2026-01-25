@@ -4,10 +4,13 @@ const currentPath = Astro.url.pathname;
 
 <header>
   <nav>
-    <a href="/" class="logo">Your Name</a>
+    <a href="/" class="logo">@tobyoghre</a>
     <ul>
       <li><a href="/" class:list={[currentPath === "/" && "active"]}>Home</a></li>
+      <li><a href="/about" class:list={[currentPath === "/about" && "active"]}>About</a></li>
       <li><a href="/blog" class:list={[currentPath.startsWith("/blog") && "active"]}>Blog</a></li>
+      <li><a href="https://github.com/ooghre" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/ovietobore-oghre" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
     </ul>
   </nav>
 </header>

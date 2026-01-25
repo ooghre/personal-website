@@ -4,21 +4,13 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 ---
 
-<BaseLayout title="Your Name - Portfolio" description="Personal portfolio showcasing experience, projects, and accomplishments">
+<BaseLayout title="Toby Oghre - Software Engineer" description="Software Engineer at Wave Mobile Money. Full-stack developer specializing in backend systems and iOS development.">
   <Header />
   <main>
     <section class="hero">
       <p class="accent-text">HELLO, I'M</p>
-      <h1>Your Name</h1>
-      <p class="subtitle">Brief introduction about yourself and what you do</p>
-    </section>
-
-    <section class="about">
-      <h2>About</h2>
-      <p>
-        Write a paragraph or two about yourself, your background, interests, and what drives you.
-        Keep it concise and engaging.
-      </p>
+      <h1>Toby Oghre</h1>
+      <p class="subtitle">Software Engineer at Wave Mobile Money based in Toronto, Canada. I build applications across the full stack—from backend systems and APIs to mobile experiences and data pipelines. Passionate about creating scalable solutions that impact millions of users.</p>
     </section>
 
     <section class="experience">
@@ -26,20 +18,38 @@ import Footer from '../components/Footer.astro';
       <div class="timeline">
         <div class="timeline-item">
           <div class="timeline-header">
-            <h3>Job Title</h3>
-            <span class="timeline-date">2023 - Present</span>
+            <h3>Software Engineer</h3>
+            <span class="timeline-date">January 2024 - Present</span>
           </div>
-          <p class="company">Company Name</p>
-          <p>Brief description of your role and key accomplishments.</p>
+          <p class="company"><a href="https://www.wave.com" target="_blank" rel="noopener noreferrer">Wave Mobile Money</a></p>
+          <p>Backend and mobile engineer helping develop financial products and support tools that empower millions of users across Africa.</p>
         </div>
 
         <div class="timeline-item">
           <div class="timeline-header">
-            <h3>Previous Job Title</h3>
-            <span class="timeline-date">2021 - 2023</span>
+            <h3>Software Engineer</h3>
+            <span class="timeline-date">February 2021 - December 2023</span>
           </div>
-          <p class="company">Previous Company</p>
-          <p>Brief description of your role and key accomplishments.</p>
+          <p class="company"><a href="https://www.zynga.com" target="_blank" rel="noopener noreferrer">Zynga</a></p>
+          <p>Developed ad server features and led the rewrite of mobile ad SDK, collaborating with game teams to improve stability and performance.</p>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-header">
+            <h3>Cognitive Analytics Developer Intern</h3>
+            <span class="timeline-date">September 2019 - December 2019</span>
+          </div>
+          <p class="company"><a href="https://www.blackberry.com" target="_blank" rel="noopener noreferrer">BlackBerry</a></p>
+          <p>Researched fault-tolerant data pipelines and automated log processing for production systems.</p>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-header">
+            <h3>Student Researcher</h3>
+            <span class="timeline-date">May 2019 - August 2019</span>
+          </div>
+          <p class="company"><a href="https://umanitoba.ca" target="_blank" rel="noopener noreferrer">University of Manitoba</a></p>
+          <p>Built machine learning models to predict bus delays, improving prediction accuracy through optimization techniques.</p>
         </div>
       </div>
     </section>
@@ -48,20 +58,18 @@ import Footer from '../components/Footer.astro';
       <h2>Projects</h2>
       <div class="project-grid">
         <article class="project-card">
-          <h3>Project Name</h3>
-          <p>Brief description of the project and technologies used.</p>
+          <h3>Recally</h3>
+          <p>Browser extension that helps developers save, organize, and recall online reading materials like articles, documentation, and blog posts. Building a personal knowledge log for easy reference.</p>
           <div class="project-links">
-            <a href="https://github.com/yourusername/project" target="_blank" rel="noopener noreferrer">GitHub</a>
-            <a href="https://project-demo.com" target="_blank" rel="noopener noreferrer">Live Demo</a>
+            <a href="https://github.com/Recally-app/Recally" target="_blank" rel="noopener noreferrer">GitHub</a>
           </div>
         </article>
 
         <article class="project-card">
-          <h3>Another Project</h3>
-          <p>Brief description of the project and technologies used.</p>
+          <h3>Liam's Rescue</h3>
+          <p>Retro arcade-style Android game where players evade traps to rescue their friend. Built with Java as a university project.</p>
           <div class="project-links">
-            <a href="https://github.com/yourusername/project2" target="_blank" rel="noopener noreferrer">GitHub</a>
-            <a href="https://project2-demo.com" target="_blank" rel="noopener noreferrer">Live Demo</a>
+            <a href="https://github.com/ooghre/LiamsRescue" target="_blank" rel="noopener noreferrer">GitHub</a>
           </div>
         </article>
       </div>
@@ -70,12 +78,21 @@ import Footer from '../components/Footer.astro';
     <section class="skills">
       <h2>Skills</h2>
       <div class="skill-tags">
-        <span class="tag">JavaScript</span>
         <span class="tag">Python</span>
+        <span class="tag">Java/Spring</span>
+        <span class="tag">TypeScript</span>
+        <span class="tag">NodeJS</span>
+        <span class="tag">Swift/iOS</span>
+        <span class="tag">GraphQL</span>
+        <span class="tag">Apollo</span>
+        <span class="tag">C#/Unity</span>
         <span class="tag">React</span>
-        <span class="tag">Node.js</span>
-        <span class="tag">HTML/CSS</span>
-        <span class="tag">Git</span>
+        <span class="tag">AWS</span>
+        <span class="tag">Docker</span>
+        <span class="tag">Redis</span>
+        <span class="tag">PostgreSQL</span>
+        <span class="tag">Kafka</span>
+        <span class="tag">Elastic Stack</span>
       </div>
     </section>
   </main>
@@ -118,12 +135,12 @@ import Footer from '../components/Footer.astro';
   .timeline {
     display: flex;
     flex-direction: column;
-    gap: var(--spacing-md);
+    gap: var(--spacing-sm);
   }
 
   .timeline-item {
-    padding-bottom: var(--spacing-md);
-    margin-bottom: var(--spacing-md);
+    padding-bottom: 0;
+    margin-bottom: 0;
   }
 
   .timeline-header {
