@@ -14,8 +14,8 @@ const currentPath = Astro.url.pathname;
 
 <style>
   header {
-    border-bottom: 1px solid var(--color-border);
     background-color: var(--color-bg);
+    padding: var(--spacing-md) 0;
   }
 
   nav {
@@ -28,13 +28,15 @@ const currentPath = Astro.url.pathname;
   }
 
   .logo {
-    font-weight: 600;
-    font-size: 1.1rem;
-    color: var(--color-text);
+    font-weight: 400;
+    font-size: 1rem;
+    color: var(--color-accent);
+    font-family: var(--font-mono);
   }
 
   .logo:hover {
     text-decoration: none;
+    opacity: 0.8;
   }
 
   ul {
