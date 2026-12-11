@@ -1,0 +1,35 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { getPublishedPosts, postDate } from '../../blog';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = import.meta.env.DEV ? await getCollection('blog') : await getPublishedPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+}
+
+const { post } = Astro.props;
+const { title, description, pubDate, tags, draft } = post.data;
+const { Content } = await render(post);
+---
+
+<BaseLayout title={`${title} · Toby Oghre`} description={description}>
+  <article>
+    <header class="article-header">
+      <h1>{title}</h1>
+      <p class="metadata">
+        <time datetime={pubDate.toISOString()}>{postDate.format(pubDate)}</time>
+        {draft && ' · Draft'}
+        {tags?.length ? ` · ${tags.join(', ')}` : ''}
+      </p>
+    </header>
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+  <a class="back-link" href="/">← All writing</a>
+</BaseLayout>

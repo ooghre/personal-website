@@ -1,108 +1,27 @@
-# Personal Website - Claude Code Documentation
+# Toby Oghre's engineering blog
 
-## Project Overview
-Personal portfolio website with integrated blog system, inspired by lay.codes philosophy.
+This is a writing-first site built with Astro 5, TypeScript, Markdown, and plain CSS. Prefer Astro's built-in features and static HTML. Keep the reading column narrow and usable on small screens.
 
-## Core Philosophy
-- **Portfolio-first**: Main focus on showcasing experience, projects, and accomplishments
-- **Git-based content**: Blog posts are `.md` files in GitHub (version controlled, portable)
-- **Custom CMS**: UI actions (Publish, Update, Delete) programmatically create Git commits
-- **Own your content**: Never depend on external blogging platforms
-- **Simple & maintainable**: Easy to understand, minimal JavaScript
+## Architecture
 
-## Tech Stack
-- **Astro**: Static site generator with minimal JavaScript
-- **Markdown**: Blog posts as `.md` files in `src/content/blog/`
-- **React**: Only for CMS admin UI component
-- **CSS**: Clean, minimal styling inspired by lay.codes
-- **Git**: Version control and blog content management
+- `src/content.config.ts` defines the Astro Content Layer collection with the native `glob` loader.
+- `src/content/blog/` holds Markdown posts. Require `title`, `description`, and `pubDate`. Allow optional `tags` and `draft`, with drafts defaulting to false.
+- `src/blog.ts` supplies the published-post query, sorted newest first, and the shared post URL format.
+- `src/pages/index.astro` lists published posts after a brief introduction. `src/pages/about.astro` holds experience, projects, skills, and contact links.
+- `src/pages/blog/[...slug].astro` builds article pages through `getStaticPaths()` and renders Markdown with Astro and Shiki. Draft routes are available by direct URL during local development.
+- `src/pages/rss.xml.ts` builds the RSS feed from the same published-post query as the homepage. Astro config supplies the production URL.
+- `src/layouts/BaseLayout.astro` holds the shared navigation and metadata. `src/styles/global.css` styles the site without a CSS framework.
 
-## Project Structure
-```
-personal-website/
-├── CLAUDE.md                    # This file
-├── astro.config.mjs            # Astro configuration
-├── src/
-│   ├── pages/
-│   │   ├── index.astro         # Homepage (about, experience, projects)
-│   │   ├── blog/
-│   │   │   ├── index.astro     # Blog listing page
-│   │   │   └── [slug].astro    # Individual blog post
-│   │   └── admin/
-│   │       └── index.astro     # CMS admin panel
-│   ├── content/
-│   │   ├── config.ts           # Content collections configuration
-│   │   └── blog/               # Blog posts (.md files)
-│   ├── components/
-│   │   ├── Header.astro        # Site header/navigation
-│   │   ├── Footer.astro        # Site footer
-│   │   └── BlogCMS.tsx         # React component for CMS admin
-│   ├── layouts/
-│   │   └── BaseLayout.astro    # Main layout wrapper
-│   └── styles/
-│       └── global.css          # Global styles
-└── public/                     # Static assets (images, favicon, etc.)
-```
+## Publishing
 
-## Design Principles
-- **Minimal & clean**: Focus on content, not decoration
-- **Fast loading**: Static generation, minimal JavaScript
-- **Responsive**: Mobile-first design
-- **Accessible**: Semantic HTML, proper headings
-- **SEO-friendly**: Meta tags, structured data
-
-## Development Guidelines
-
-### Code Style
-- Use Astro components (`.astro`) for static content
-- Use React (`.tsx`) only when interactivity is needed (CMS admin)
-- Keep components small and focused
-- Use semantic HTML5 elements
-- Follow mobile-first CSS approach
-
-### Emoji Usage Policy
-- **DO NOT use emojis** in code, documentation, commits, or UI
-- **Only acceptable use**: Status indicators in test results or validation
-  - ✓ (checkmark) for passing tests or successful operations
-  - ✗ (red x) for failing tests or failed operations
-- Keep all text professional and emoji-free
-
-### Blog Posts
-- Location: `src/content/blog/*.md`
-- Frontmatter required:
-  ```yaml
-  ---
-  title: "Post Title"
-  description: "Brief description"
-  pubDate: 2026-01-25
-  author: "Your Name"
-  tags: ["tag1", "tag2"]
-  ---
-  ```
-- Content below frontmatter in Markdown
-
-### Git Workflow
-- Blog CMS creates commits programmatically
-- Commit messages: `blog: add [title]`, `blog: update [title]`, `blog: delete [title]`
-- All changes version controlled
+Create or edit a Markdown file directly in `src/content/blog/`. Preview it using `npm run dev`. Use `draft: true` while writing, then set it to `false` when ready to publish. Run `npm run build`, commit the Markdown and its assets, and merge into `main`. Publishing uses Markdown and Git exclusively. See [README.md](README.md) for a complete test post template and preview commands.
 
 ## Deployment
-- Host: Vercel / Netlify / Cloudflare Pages (all free)
-- Build command: `npm run build`
-- Output directory: `dist/`
-- Automatic deploys on push to main branch
 
-## Future Enhancements
-- Tags/categories for blog posts
-- Search functionality
-- RSS feed for blog
-- Comments system (optional)
-- Analytics (privacy-focused)
-- Dark mode toggle
+Keep the existing Vercel project and `tobyoghre.com` domain. The production build runs `npm run build` and outputs static files to `dist/`.
 
-## Notes for Claude Code
-- Prioritize simplicity and maintainability
-- Use Astro's built-in features when possible
-- Keep CMS UI simple but functional
-- Test Git operations carefully
-- Follow the philosophy: own your content, stay platform-independent
+## Conventions
+
+- Use semantic HTML and Astro components for shared page structure.
+- Keep dependencies and CSS small. Render content at build time.
+- Keep code, documentation, commits, and UI free of emojis. Checkmarks and crosses are reserved for test or validation status.
