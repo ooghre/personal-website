@@ -1,225 +1,28 @@
 ---
+import { blogDescription, getPublishedPosts, postDate, postPath } from '../blog';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
+
+const posts = await getPublishedPosts();
 ---
 
-<BaseLayout title="Toby Oghre - Software Engineer" description="Software Engineer at Wave Mobile Money. Full-stack developer specializing in backend systems and iOS development.">
-  <Header />
-  <main>
-    <section class="hero">
-      <p class="accent-text">HELLO, I'M</p>
-      <h1>Toby Oghre</h1>
-      <p class="subtitle">Software Engineer at Wave Mobile Money based in Toronto, Canada. I build applications across the full stack—from backend systems and APIs to mobile experiences and data pipelines. Passionate about creating scalable solutions that impact millions of users.</p>
-    </section>
+<BaseLayout title="Toby Oghre · Engineering blog" description={blogDescription}>
+  <h1>Toby Oghre</h1>
+  <p class="intro">I’m a software engineer at Wave Mobile Money. I write about building software, from backend systems to mobile apps.</p>
 
-    <section class="experience">
-      <h2>Experience</h2>
-      <div class="timeline">
-        <div class="timeline-item">
-          <div class="timeline-header">
-            <h3>Software Engineer</h3>
-            <span class="timeline-date">January 2024 - Present</span>
-          </div>
-          <p class="company"><a href="https://www.wave.com" target="_blank" rel="noopener noreferrer">Wave Mobile Money</a></p>
-          <p>Backend and mobile engineer helping develop financial products and support tools that empower millions of users across Africa.</p>
-        </div>
-
-        <div class="timeline-item">
-          <div class="timeline-header">
-            <h3>Software Engineer</h3>
-            <span class="timeline-date">February 2021 - December 2023</span>
-          </div>
-          <p class="company"><a href="https://www.zynga.com" target="_blank" rel="noopener noreferrer">Zynga</a></p>
-          <p>Developed ad server features and led the rewrite of mobile ad SDK, collaborating with game teams to improve stability and performance.</p>
-        </div>
-
-        <div class="timeline-item">
-          <div class="timeline-header">
-            <h3>Cognitive Analytics Developer Intern</h3>
-            <span class="timeline-date">September 2019 - December 2019</span>
-          </div>
-          <p class="company"><a href="https://www.blackberry.com" target="_blank" rel="noopener noreferrer">BlackBerry</a></p>
-          <p>Researched fault-tolerant data pipelines and automated log processing for production systems.</p>
-        </div>
-
-        <div class="timeline-item">
-          <div class="timeline-header">
-            <h3>Student Researcher</h3>
-            <span class="timeline-date">May 2019 - August 2019</span>
-          </div>
-          <p class="company"><a href="https://umanitoba.ca" target="_blank" rel="noopener noreferrer">University of Manitoba</a></p>
-          <p>Built machine learning models to predict bus delays, improving prediction accuracy through optimization techniques.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="projects">
-      <h2>Projects</h2>
-      <div class="project-grid">
-        <article class="project-card">
-          <h3>Recally</h3>
-          <p>Browser extension that helps developers save, organize, and recall online reading materials like articles, documentation, and blog posts. Building a personal knowledge log for easy reference.</p>
-          <div class="project-links">
-            <a href="https://github.com/Recally-app/Recally" target="_blank" rel="noopener noreferrer">GitHub</a>
-          </div>
-        </article>
-
-        <article class="project-card">
-          <h3>Liam's Rescue</h3>
-          <p>Retro arcade-style Android game where players evade traps to rescue their friend. Built with Java as a university project.</p>
-          <div class="project-links">
-            <a href="https://github.com/ooghre/LiamsRescue" target="_blank" rel="noopener noreferrer">GitHub</a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="skills">
-      <h2>Skills</h2>
-      <div class="skill-tags">
-        <span class="tag">Python</span>
-        <span class="tag">Java/Spring</span>
-        <span class="tag">TypeScript</span>
-        <span class="tag">NodeJS</span>
-        <span class="tag">Swift/iOS</span>
-        <span class="tag">GraphQL</span>
-        <span class="tag">Apollo</span>
-        <span class="tag">C#/Unity</span>
-        <span class="tag">React</span>
-        <span class="tag">AWS</span>
-        <span class="tag">Docker</span>
-        <span class="tag">Redis</span>
-        <span class="tag">PostgreSQL</span>
-        <span class="tag">Kafka</span>
-        <span class="tag">Elastic Stack</span>
-      </div>
-    </section>
-  </main>
-  <Footer />
+  <section aria-labelledby="writing">
+    <h2 id="writing">Writing</h2>
+    {posts.length ? (
+      <ul class="post-list">
+        {posts.map(({ id, data }) => (
+          <li>
+            <time datetime={data.pubDate.toISOString()}>{postDate.format(data.pubDate)}</time>
+            <div>
+              <h3><a href={postPath(id)}>{data.title}</a></h3>
+              <p>{data.description}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    ) : <p>No posts yet.</p>}
+  </section>
 </BaseLayout>
-
-<style>
-  section {
-    margin-bottom: var(--spacing-xl);
-  }
-
-  .hero {
-    margin-top: var(--spacing-xl);
-    margin-bottom: var(--spacing-xl);
-  }
-
-  .accent-text {
-    font-family: var(--font-mono);
-    font-size: 0.9rem;
-    color: var(--color-accent);
-    letter-spacing: 0.1em;
-    margin-bottom: var(--spacing-sm);
-    font-weight: 400;
-  }
-
-  .hero h1 {
-    font-size: 3.5rem;
-    margin-bottom: var(--spacing-md);
-    margin-top: 0;
-  }
-
-  .subtitle {
-    font-size: 1.1rem;
-    color: var(--color-text);
-    line-height: 1.8;
-    max-width: 600px;
-  }
-
-  /* Timeline styles */
-  .timeline {
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-sm);
-  }
-
-  .timeline-item {
-    padding-bottom: 0;
-    margin-bottom: 0;
-  }
-
-  .timeline-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: var(--spacing-xs);
-    margin-bottom: var(--spacing-xs);
-  }
-
-  .timeline-header h3 {
-    margin: 0;
-  }
-
-  .timeline-date {
-    color: var(--color-text-muted);
-    font-size: 0.9rem;
-  }
-
-  .company {
-    color: var(--color-accent);
-    font-weight: 500;
-    margin-bottom: var(--spacing-xs);
-  }
-
-  /* Project grid */
-  .project-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: var(--spacing-md);
-  }
-
-  .project-card {
-    padding: 0;
-  }
-
-  .project-card h3 {
-    margin-top: 0;
-  }
-
-  .project-links {
-    display: flex;
-    gap: var(--spacing-sm);
-    margin-top: var(--spacing-sm);
-  }
-
-  /* Skills */
-  .skill-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--spacing-xs);
-  }
-
-  .tag {
-    display: inline-block;
-    padding: 0.4rem 0.8rem;
-    background-color: #f5f5f5;
-    border-radius: 20px;
-    font-size: 0.9rem;
-    color: var(--color-text);
-  }
-
-  @media (max-width: 768px) {
-    .hero h1 {
-      font-size: 2rem;
-    }
-
-    .subtitle {
-      font-size: 1.1rem;
-    }
-
-    .timeline-header {
-      flex-direction: column;
-      align-items: flex-start;
-    }
-
-    .project-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-</style>
